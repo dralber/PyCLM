@@ -1313,10 +1313,10 @@ def parser() -> argparse.ArgumentParser:
 def _specs_for(experiment_dir: Path, src) -> tuple[list[tuple[str, str]], bool]:
     """The layers to show and whether to keep looking for new outputs."""
     if src:
-        return _refuse_hdf5(list(src)), False
+        return list(src), False
     layers_file = experiment_dir / "all_layers.txt"
     if layers_file.exists():
-        return _refuse_hdf5(_load_layers_file(layers_file)), False
+        return _load_layers_file(layers_file), False
     specs = []
     for out in pyclm_io.find_experiments(experiment_dir, hdf5=False):
         with _open_output(out) as exp:
@@ -1325,18 +1325,22 @@ def _specs_for(experiment_dir: Path, src) -> tuple[list[tuple[str, str]], bool]:
     return specs, True
 
 
-def _refuse_hdf5(specs: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Stop with a message when named layers come from HDF5 runs (PyCLM 1.3.0)."""
-    hdf5 = sorted(
-        {str(path) for path, _ in specs if Path(path).suffix in HDF5_SUFFIXES}
-    )
+def _refuse_hdf5(experiment_dir: Path, specs) -> None:
+    """
+    The viewer shows OME-Zarr stores only (PyCLM 1.3.0). Refuse HDF5 outputs
+    given with --src, and a directory whose only outputs are HDF5 runs,
+    rather than waiting there for outputs that will never appear.
+    """
+    hdf5 = sorted({str(p) for p, _ in specs if Path(p).suffix in HDF5_SUFFIXES})
+    if not specs:
+        found = pyclm_io.find_experiments(experiment_dir)
+        hdf5 = sorted(str(p) for p in found if Path(p).suffix in HDF5_SUFFIXES)
     if hdf5:
         raise SystemExit(
             "the viewer does not open HDF5 runs (PyCLM 1.3.0): "
             + ", ".join(hdf5)
             + "; pyclm export still reads them"
         )
-    return specs
 
 
 def _position_arg(value: str | None):
@@ -1353,6 +1357,7 @@ def main(argv: list[str] | None = None) -> int:
     if hooks.error:
         print(f"warning: viewer hooks not loaded: {hooks.error}")
     specs, discover = _specs_for(experiment_dir, args.src)
+    _refuse_hdf5(experiment_dir, specs)
 
     if args.snapshot:
         if not specs:
