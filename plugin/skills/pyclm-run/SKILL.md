@@ -152,13 +152,17 @@ is checked by `pyclm check`'s timing budget, not by the short copy.
 ## 2. Start it detached
 
 ```bash
-pyclm run <dir> --detached
+pyclm run <dir> --detached --gui
 ```
 
 Always `--detached` when you start the run: an agent's shell, its process
 tree, or the terminal can be closed without stopping the run. The command
 checks the directory, starts the run in its own process, prints its process
-id and writes `detached.json` and `detached.log`.
+id and writes `detached.json` and `detached.log`. `--gui` opens the live
+viewer on the person's screen in a process of its own as well (output in
+`viewer.log`); it shows the run's outputs as soon as they exist. Leave
+`--gui` out only when the person said not to open windows, or the PC has
+no screen (a remote session nobody watches).
 
 - If it refuses because the microscope is in use (a lock held by another
   run, in PyCLM versions with the run lock), say who holds it; never use
@@ -179,8 +183,40 @@ pyclm watch <dir> --once
 until the first one ends. A `stopped` flag means the process exited: read
 the end of `detached.log` and `log.log` and tell the person.
 
-Offer the live viewer: `pyclm gui <dir>` opens it on the running
-directory, read-only.
+The viewer is read-only and only one opens per directory: if the person
+closed it, `pyclm gui <dir> --detached` opens it again, and asking twice
+does not stack windows. Never start the viewer in a loop to test it; to
+see what it shows, take a snapshot instead, which opens no window:
+
+```bash
+pyclm gui <dir> --snapshot view.png [--position <name>] [--t <timepoint>]
+```
+
+When you build or start a run, write `<dir>/viewer.toml` from the
+design: a name for each position (well and condition, since labels are
+often numbers) and, when the plate map is known, each well as a circle in
+stage µm (documentation/command_line.md, "The live viewer"). If stage x
+falls as the column number rises on this microscope, set `[view] flip_x =
+true` so the minimap reads like the plate (the lab context's microscope note
+says which). Check it with
+`--snapshot view.png --whole-window`. The open viewer picks up changes.
+
+Tell the person things through the viewer as well as the thread: when you
+notice something at a timepoint or position (focus lost, a field dropped,
+a setting changed, an unlit control), add a `[[notes]]` entry to
+`viewer.toml` with `text`, and `position` and `t` (or `t` to `until_t`)
+where they apply. The viewer marks it on the timeline and minimap and
+writes it on the image. A `SATURATED` line on the image or in the status
+bar means clipped pixels: tell the person, and do not change the exposure
+or gain of a running run without their word.
+
+When the person wants to see something the viewer does not show (a mask,
+a ratio, the cells a method picked), write `<dir>/viewer.py` with an
+`@layer` function (`from pyclm.gui.custom import layer`; it gets the frame
+and returns a 2D array; documentation/command_line.md, "The live
+viewer"), check it with a snapshot, then ask the person to close and
+reopen the viewer. A function that fails is shown in the viewer's status
+bar and never touches the run.
 
 Make the Running page (`pyclm-session-pages`) once it is acquiring, and
 rebuild it at each check. When positions are picked for a run, make the
