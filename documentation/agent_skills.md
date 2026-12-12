@@ -73,7 +73,6 @@ PC go in `launcher\local.json` (copy `local.example.json`).
 - [What you approve](agent_approvals.md): the decisions that stay with
   you and what Claude does on its own.
 - [Setting up a new microscope with Claude](agent_microscope_setup.md).
-- [Checks before light goes on cells](light_checks.md).
 - [Following a run from elsewhere](agent_remote.md): Remote Control and
   phone notifications.
 

@@ -50,7 +50,6 @@ you, while the decisions about the science stay with you.
    agent_run
    agent_approvals
    agent_microscope_setup
-   light_checks
    agent_remote
 
 .. toctree::
