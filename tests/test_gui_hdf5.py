@@ -22,8 +22,10 @@ def test_viewer_refuses_hdf5_outputs(tmp_path):
 
     with pytest.raises(ValueError, match="does not open HDF5"):
         gui_controller._open_output(path)
-    # a directory of HDF5 runs has nothing the viewer shows
-    with pytest.raises(SystemExit, match="no experiment outputs found"):
-        gui_controller.main([str(tmp_path)])
+    # a directory of HDF5 runs has nothing the viewer shows; it keeps
+    # looking for new (OME-Zarr) outputs
+    assert gui_controller._specs_for(tmp_path, None) == ([], True)
+    with pytest.raises(SystemExit, match="does not open HDF5"):
+        gui_controller._specs_for(tmp_path, [(str(path), "imaging_545/545")])
     with pytest.raises(SystemExit, match="does not open HDF5"):
         gui_controller.main([str(tmp_path), "--src", f"{path}:imaging_545/545"])
