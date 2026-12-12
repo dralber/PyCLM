@@ -228,8 +228,7 @@ def test_dry_run_with_held_light(yml_experiment_dir, caplog):
     d = yml_experiment_dir
     config = d / "pyclm_config.toml"
     config.write_text(
-        config.read_text().replace('format = "hdf5"', 'format = "ome-zarr"')
-        + '\n[acquisition]\nstimulation_timing = "hold"\n'
+        config.read_text() + '\n[acquisition]\nstimulation_timing = "hold"\n'
     )
     for name in ("bar10", "bar025"):
         toml = d / f"{name}.toml"

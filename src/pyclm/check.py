@@ -165,13 +165,6 @@ def _check_grids(report, list_name, positions, config, directory, pixel_size_um)
                 pixel_size_um = dry.pixel_size_um * dry.binning
         except Exception:
             pixel_size_um = None
-    if config is not None and config.output.format == "hdf5":
-        report.error(
-            CONFIG_NAME,
-            "[output] format",
-            f"grid positions ({', '.join(g.label for g in grids)}) need "
-            'format = "ome-zarr"',
-        )
     for g in grids:
         info = g.grid
         col_um, row_um = info["pitch_um"]
@@ -421,12 +414,6 @@ def _check_slms(report: CheckReport, cfg_file: str, config, configs: dict, mm) -
                     "[stimulation] slm",
                     f"the DMDs {labels} have different shapes; an experiment on "
                     "several DMDs needs DMDs of one shape",
-                )
-            if config is not None and config.output.format == "hdf5":
-                report.error(
-                    f"{stem}.toml",
-                    "[stimulation] slm",
-                    'several DMDs need [output] format = "ome-zarr"',
                 )
             report.info(
                 f"{stem}.toml",

@@ -221,11 +221,6 @@ class Controller:
                 )
             slm_devices[name] = tuple(labels)
             multi_slm[name] = planes
-        if multi_slm and getattr(self.writer_process.writer, "format", None) == "hdf5":
-            raise ValueError(
-                f"experiment(s) {', '.join(multi_slm)} drive several DMDs, which "
-                '[output] format = "hdf5" cannot record; use "ome-zarr"'
-            )
 
         # refuse to run before any models are loaded if outputs already exist
         out_path = Path(out_path)

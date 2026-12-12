@@ -382,17 +382,3 @@ def test_dry_run_with_one_experiment_on_two_dmds(tmp_path):
         assert len(planes) == 2
         assert ((planes[0] > 0) == (camera[0] > 0)).all()
         assert ((planes[1] > 0) == (camera[1] > 0)).all()
-
-
-def test_hdf5_output_refuses_two_dmds(tmp_path):
-    from pyclm import run_pyclm
-
-    target = two_dmd_demo(tmp_path)
-    config = target / "pyclm_config.toml"
-    config.write_text(
-        config.read_text().replace('format = "ome-zarr"', 'format = "hdf5"')
-    )
-    report = check_directory(target)
-    assert any("ome-zarr" in str(e) for e in report.errors)
-    with pytest.raises(Exception, match="ome-zarr"):
-        run_pyclm(target, dry=True, force=True)
