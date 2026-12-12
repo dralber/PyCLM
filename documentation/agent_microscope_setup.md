@@ -21,15 +21,25 @@ These can be done the day before, and save the first hour:
 
 ## What Claude does, and where you come in
 
-| Step | What happens | Where you come in |
-| --- | --- | --- |
-| Inventory | camera, DMD, stage, focus lock, light sources, objectives | answer what it cannot read from the `.cfg` |
-| Install | PyCLM in its own environment, pymmcore matched to the DMD adapter's device interface | admin rights, if the lab needs them |
-| Micro-Manager configuration | `pyclm check --mm-config` checks presets and pixel sizes | confirm the pixel size for each objective |
-| Calibration | camera-to-DMD affine (Projector plugin, or a spot grid on the slide when the plugin fails); camera-to-stage orientation | put the slide on the stage and focus |
-| First light | a whole-field pattern lit edge to edge, then a bar moving the right way | look at the result, or at the eyepiece when the camera cannot see the light |
-| Focus | the position mover (`basic`, `pfs`, `pfs_keep`) and a timed visit to each position (`pyclm timing`) | |
-| Record | a microscope note in the lab context: calibration, checks that work on this rig, known faults | an admin accepts it |
+1. **Inventory.** Claude lists the camera, DMD, stage, focus lock, light
+   sources and objectives. *You:* answer what it cannot read from the `.cfg`.
+2. **Install.** PyCLM goes into its own environment, with pymmcore matched
+   to the DMD adapter's device interface. *You:* admin rights, if the lab
+   needs them.
+3. **Micro-Manager configuration.** `pyclm check --mm-config` checks the
+   presets and pixel sizes. *You:* confirm the pixel size for each
+   objective.
+4. **Calibration.** The camera-to-DMD affine (with the Projector plugin, or
+   a spot grid on the slide when the plugin fails) and the camera-to-stage
+   orientation. *You:* put the slide on the stage and focus.
+5. **First light.** A whole-field pattern lit edge to edge, then a bar
+   moving the right way. *You:* look at the result, or at the eyepiece when
+   the camera cannot see the light.
+6. **Focus.** The position mover (`basic`, `pfs` or `pfs_keep`) and a timed
+   visit to each position (`pyclm timing`).
+7. **Record.** A microscope note in the lab context: the calibration, the
+   checks that work on this rig, and known faults. *You:* an admin accepts
+   it.
 
 Calibration and anything else in `pyclm_config.toml` are admin decisions
 in the default `lab.md`.
