@@ -76,6 +76,11 @@ position_mover = "pfs"
 # Default 1.0. Lower it on a fast, stable stage; it is paid once per acquisition.
 settle_time_seconds = 1.0
 
+# Optional. Seconds the microscope waits at a stimulation for the experiment's
+# pattern. Default 5.0. When none arrives in time, the experiment's current
+# pattern stays on the DMD, or a blank one if the DMD shows another experiment's.
+slm_await_seconds = 5.0
+
 # Optional. Default false: a config group already at the preset a frame needs
 # is not set again (each setConfig waits for the hardware, 30-170 ms even when
 # nothing moves). Set true to set every group before every frame, for a device
@@ -95,6 +100,13 @@ camera_roi = [256, 128, 1536, 1792]
 # for adapters that share a vendor library which is not thread-safe (two DMDs of
 # one vendor, for example).
 parallel_device_initialization = true
+
+# Optional. The working folder while MicroManager loads the devices. Some
+# vendor adapters (the Mightex Polygon) look for their SDK folder in the working
+# folder. By default PyCLM loads the devices from the MicroManager folder, as
+# the MicroManager GUI does, whatever folder the run was started in; "." keeps
+# the run's own working folder, a path (relative to this file) uses another.
+# device_working_dir = "C:/Program Files/Micro-Manager-2.0"
 
 # Optional. Your own pattern / segmentation / tracking methods: Python files
 # (relative to this file) or module names. Each method class they define is

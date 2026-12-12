@@ -244,11 +244,13 @@ def run_pyclm(
             position_mover=position_mover,
             dry_image_source=dry_image_source,
             settle_time_s=settle_time_s,
+            slm_await_s=config.slm_await_seconds,
             reapply_config_groups=config.reapply_config_groups,
             acquisition=config.acquisition.model_dump(),
             storage_format=storage_format,
             pattern_policy=pattern_policy,
             parallel_device_initialization=config.parallel_device_initialization,
+            device_working_dir=_device_working_dir(config, config_path),
         )
 
         # register any custom methods
@@ -397,3 +399,16 @@ def export_outputs(paths) -> list[Path]:
             f"exported {len(written)} ImageJ stack(s): {', '.join(p.name for p in written)}"
         )
     return written
+
+
+def _device_working_dir(config, config_path: Path) -> str | None:
+    """``device_working_dir`` of pyclm_config.toml, relative to that file; None: the default."""
+    value = config.device_working_dir
+    if value is None:
+        return None
+    if value == ".":
+        return "."
+    path = Path(value)
+    if not path.is_absolute():
+        path = Path(config_path).parent / path
+    return str(path)

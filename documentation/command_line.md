@@ -202,7 +202,11 @@ uv run pyclm run my_experiment --detached
 ```
 
 checks the directory in the terminal, as above, then starts the run in a
-process of its own and returns at once. Closing the terminal, ending its
+process of its own. It returns once the run has written its first
+`status.json` (it is past loading the hardware), or after `--wait-s`
+seconds (default 60; 0 returns at once). If the run stops during start-up,
+for example because a device does not answer, it prints the end of
+`detached.log` and exits with status 1. Closing the terminal, ending its
 process tree, or restarting a coding agent that typed the command does not
 stop the run. Use it for any run you will not sit next to, and always when an
 agent starts the run for you.
@@ -416,7 +420,7 @@ the positions list in the dock on the right, a click on the minimap, or the
 microscope is acquiring. Contrast is normalized as frames arrive until you
 move a slider, then it stays where you put it (**Auto-contrast** turns that
 back on; **Normalize now** resets every channel once). The dock also shows
-the status line and the minimap, refreshed from `status.json` every 10 s (every 60 s while you are moving through positions or time, so browsing is not interrupted).
+the status line and the minimap, refreshed from `status.json` every 15 s.
 Experiments with the same group name at different cadences get separate
 layers (`imaging@5/545`).
 
