@@ -36,7 +36,7 @@ from pathlib import Path
 
 import napari
 import numpy as np
-from qtpy import QtCore, QtWidgets
+from qtpy import QtCore, QtGui, QtWidgets
 
 from pyclm import io as pyclm_io
 from pyclm.io.export import pattern_planes, slm_labels
@@ -750,6 +750,22 @@ class ViewerDock(QtWidgets.QWidget):
 
 
 # ================================================================== app
+
+ICON_PATH = Path(__file__).with_name("pyclm.ico")
+
+
+def _set_window_icon(viewer) -> None:
+    """Show the PyCLM logo in the viewer's title bar and taskbar entry."""
+    if not ICON_PATH.exists():
+        return
+    try:
+        icon = QtGui.QIcon(str(ICON_PATH))
+        QtWidgets.QApplication.instance().setWindowIcon(icon)
+        viewer.window._qt_window.setWindowIcon(icon)
+    except Exception:  # napari internals moved: keep napari's own icon
+        logger.debug("could not set the PyCLM window icon", exc_info=True)
+
+
 class ViewerApp:
     """
     The viewer on an experiment directory.
@@ -774,6 +790,7 @@ class ViewerApp:
     ):
         self._following = False
         self.viewer = napari.Viewer(show=show)
+        _set_window_icon(self.viewer)
         self.status_path = status_path
         if experiment_dir is None and status_path is not None:
             experiment_dir = Path(status_path).parent

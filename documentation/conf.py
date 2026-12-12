@@ -43,3 +43,7 @@ autodoc_default_options = {"member-order": "bysource"}
 autodoc_typehints = "signature"
 html_static_path = ["_static"]
 html_css_files = ["pyclm.css"]
+# Logo: simplified mark in the sidebar, .ico (16 px glyph, simplified from 24 px)
+# as the favicon. Sources and the detailed version: documentation/imgs/logo/.
+html_logo = "_static/pyclm_logo.svg"
+html_favicon = "_static/pyclm.ico"

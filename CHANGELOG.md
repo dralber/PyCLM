@@ -4,6 +4,10 @@
 
 Scope tools that the plugin now prescribes, and the end-of-run export.
 
+- **Logo.** The documentation site has a sidebar logo and favicon, the
+  README opens with it, the viewer (`pyclm gui`) shows it as its window icon,
+  and the lab context's launcher folder has `pyclm.ico` for the desktop
+  shortcut (`documentation/imgs/logo/`).
 - **ImageJ stacks are off by default** (`[output] export_imagej = false`).
   When a run is set to write them, it writes them after it has unloaded the
   devices and released the microscope lock, so a chained run (`pyclm watch
