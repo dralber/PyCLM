@@ -2,6 +2,69 @@
 
 ## Unreleased
 
+Scope tools that the plugin now prescribes, and the end-of-run export.
+
+- **ImageJ stacks are off by default** (`[output] export_imagej = false`).
+  When a run is set to write them, it writes them after it has unloaded the
+  devices and released the microscope lock, so a chained run (`pyclm watch
+  --then "pyclm run ..."`) is never refused while the stacks are written.
+  The stacks open one channel at a time with display ranges from the data
+  (raw: 0.1st to 99.9th percentile; labels and tracks: 0 to the largest id;
+  pattern: 0 to 255) instead of an overlay with fixed ranges. Pixel values
+  are unchanged.
+- **`pyclm timing <dir>`** times a visit to each position with the
+  configured mover (no light) and writes `timing/visits.json`; `pyclm check`
+  adds the measured visit to its timing budget.
+- **`pyclm pulse <dir>`** fires whole-field and bar pulses through the DMD at
+  one position for a person to watch, for rigs whose camera cannot see the
+  stimulation light.
+- **`pyclm pick <scout> --n WELL=N ...`** proposes fields from a scout by
+  blurring one channel (no segmentation): confluent tiles of typical, even
+  density, apart; writes `picks/picks.png` and tables, and reports wells
+  that come up short.
+- **`pyclm lag <dir> --order ...`** stops experiments in an approved order
+  while a run keeps falling behind; report only without `--act`.
+- **Plugin 0.4.0:** `pyclm-run` asks on a project's first run whether to
+  write ImageJ stacks and whether imaging light could activate the tool
+  before the first scout, offers scouting as optional (positions given by
+  the person, a few random fields, or one well on an immersion objective),
+  and prescribes `pyclm pick`, `pyclm timing`,
+  `pyclm pulse` and `pyclm lag`; bring-up lists `pfs_keep` and what to do
+  when the camera cannot see the stimulation light.
+
+### Earlier in this release
+- **Live viewer.** `pyclm run --detached --gui` opens the viewer in a
+  process of its own next to the run, and `pyclm gui --detached` reopens
+  it; one viewer per directory (`viewer.json`). A viewer opened before the
+  run has written anything adds outputs as they appear. `viewer.py` in the
+  experiment directory adds layers computed from each frame
+  (`pyclm.gui.custom.layer`); `pyclm gui --snapshot out.png` saves the view
+  without a window (`--whole-window` with the dock); `--position`, `--t`.
+  `viewer.toml` names positions (list, minimap, on the image) and draws
+  wells as circles or squares on the minimap (`[view] flip_x` / `flip_y`
+  to match the plate; field names on hover when wells are drawn); it is
+  read again when it changes.
+  A timeline in the Run dock shows progress through the run, light on per
+  experiment from the stored patterns, the `start_min` / `stop_min` window
+  ahead of the run, and the timepoint on screen; click it to go there.
+  The viewer reads frames from the OME-Zarr stores only when they are shown
+  (a small cache per layer) instead of holding the whole run in memory:
+  on a 12-position, 240-timepoint run (2.2 GB) it opened in 5 s instead of
+  110 s and peaked at 0.55 GB of memory instead of 6 GB.
+  It looks for new frames every 15 s (was every second). Imaging channels are blended
+  additively, one color per channel name when there are several, so a
+  group with no frame at the viewed position no longer hides the others;
+  auto-contrast uses the newest frame of every position together (robust
+  percentiles) and moves only when the data change by over 20 %, so the
+  image does not flicker as frames arrive.
+  `[[notes]]` in `viewer.toml` let an agent point at a timepoint or
+  position: a tick on the timeline, a dot on the minimap, a line on the
+  image. The image shows the clock (plan timepoint, time since the start,
+  time the frame was taken), a scale bar in µm, and a `SATURATED` line
+  with the pixel count when a frame on screen is clipped, including a
+  ceiling below full scale (EM gain); the status bar lists positions whose
+  newest frame is clipped.
+
 - **`slm_await_seconds` in `pyclm_config.toml`** (default 5.0, as before):
   how long the microscope waits at a stimulation for the experiment's
   pattern before it keeps the experiment's current one or shows a blank one.
