@@ -12,6 +12,7 @@ import sys
 import time
 
 import numpy as np
+from helpers import create_fast_demo
 
 from pyclm import cli, detach
 from pyclm.watch import Flag, Watcher, WatchSettings, sharpness, watch
@@ -197,9 +198,8 @@ def test_launch_records_and_windows_flags(tmp_path):
     assert "job object" in run.text()
 
 
-def test_detached_refuses_gui_and_check_errors(tmp_path, capsys):
-    assert cli.main(["run", str(tmp_path), "--detached", "--gui"]) == 1
-    # an empty directory fails the check, so nothing starts
+def test_detached_refuses_check_errors(tmp_path, capsys):
+    # an empty directory fails the check, so nothing starts (and no viewer opens)
     assert cli.main(["run", str(tmp_path), "--detached"]) == 1
     assert "not started" in capsys.readouterr().out
     assert not (tmp_path / "detached.json").exists()
@@ -207,10 +207,8 @@ def test_detached_refuses_gui_and_check_errors(tmp_path, capsys):
 
 def test_detached_dry_run_end_to_end(tmp_path):
     """The demo runs on the virtual microscope in its own process; the watcher sees it finish."""
-    from pyclm.demo import create_demo
-
     demo = tmp_path / "demo"
-    create_demo(demo)
+    create_fast_demo(demo)
     started = subprocess.run(
         [sys.executable, "-m", "pyclm", "run", str(demo), "--detached", "--dry"],
         capture_output=True,

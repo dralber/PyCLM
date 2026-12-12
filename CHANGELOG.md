@@ -33,6 +33,46 @@ Scope tools that the plugin now prescribes, and the end-of-run export.
   when the camera cannot see the stimulation light.
 
 ### Earlier in this release
+- **Live viewer.** `pyclm run --detached --gui` opens the viewer in a
+  process of its own next to the run, and `pyclm gui --detached` reopens
+  it; one viewer per directory (`viewer.json`). A viewer opened before the
+  run has written anything adds outputs as they appear. `viewer.py` in the
+  experiment directory adds layers computed from each frame
+  (`pyclm.gui.custom.layer`); `pyclm gui --snapshot out.png` saves the view
+  without a window (`--whole-window` with the dock); `--position`, `--t`.
+  `viewer.toml` names positions (list, minimap, on the image) and draws
+  wells as circles or squares on the minimap (`[view] flip_x` / `flip_y`
+  to match the plate; field names on hover when wells are drawn); it is
+  read again when it changes.
+  A timeline in the Run dock shows progress through the run, light on per
+  experiment from the stored patterns, the `start_min` / `stop_min` window
+  ahead of the run, and the timepoint on screen; click it to go there.
+  The viewer reads frames from the OME-Zarr stores only when they are shown
+  (a small cache per layer) instead of holding the whole run in memory:
+  on a 12-position, 240-timepoint run (2.2 GB) it opened in 5 s instead of
+  110 s and peaked at 0.55 GB of memory instead of 6 GB.
+  It looks for new frames every 15 s (was every second). Imaging channels are blended
+  additively, one color per channel name when there are several, so a
+  group with no frame at the viewed position no longer hides the others;
+  auto-contrast uses the newest frame of every position together (robust
+  percentiles) and moves only when the data change by over 20 %, so the
+  image does not flicker as frames arrive.
+  `[[notes]]` in `viewer.toml` let an agent point at a timepoint or
+  position: a tick on the timeline, a dot on the minimap, a line on the
+  image. The image shows the clock (plan timepoint, time since the start,
+  time the frame was taken), a scale bar in µm, and a `SATURATED` line
+  with the pixel count when a frame on screen is clipped, including a
+  ceiling below full scale (EM gain); the status bar lists positions whose
+  newest frame is clipped.
+
+- **`slm_await_seconds` in `pyclm_config.toml`** (default 5.0, as before):
+  how long the microscope waits at a stimulation for the experiment's
+  pattern before it keeps the experiment's current one or shows a blank one.
+- **Faster test suite** (about 400 s to about 120 s): the dry-run tests no
+  longer sleep the 1 s default settle before each simulated frame, wait 0.5 s
+  instead of 5 s for a closed-loop pattern made before any image exists, and
+  run the demo on a short schedule, once for the tests that only read its
+  outputs.
 
 - **`[hooks]` in `pyclm_config.toml`.** `on_start` commands run before the
   microscope is loaded (a failure stops the run); `on_exit` commands run

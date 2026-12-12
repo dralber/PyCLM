@@ -81,13 +81,14 @@ def test_detached_launch_refuses_while_locked(lock_dir, tmp_path):
 def recorded_demo(tmp_path_factory):
     import importlib
 
-    from pyclm.demo import create_demo
+    from helpers import create_fast_demo
+
     from pyclm.run_pyclm import run_pyclm
 
     rp = importlib.import_module("pyclm.run_pyclm")
 
     demo = tmp_path_factory.mktemp("runs") / "demo"
-    create_demo(demo)  # the demo's config asks for the ImageJ export
+    create_fast_demo(demo)  # the demo's config asks for the ImageJ export
     seen = {}
 
     def fake_export(paths):
