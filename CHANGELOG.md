@@ -78,13 +78,13 @@ Scope tools that the plugin now prescribes, and the end-of-run export.
   microscope is loaded (a failure stops the run); `on_exit` commands run
   after its devices are released, however the run ended. For a rig's
   safe-state steps (light sources off, laser power, camera cooler) without a
-  watcher. See "Commands before and after every run" in First-time setup.
+  watcher. See "Commands before and after every run" in the `pyclm_config.toml` page.
 
 - **Light held on between frames.** `[acquisition] stimulation_timing =
   "hold"` switches the stimulation light on at each stimulation and leaves
   it on, interrupted only while imaging frames are taken (`hold_shutters`,
   `hold_close_for_imaging`). For tools that need constant light. See
-  "Light held on between frames" in First-time setup.
+  "Light held on between frames" in the `pyclm_config.toml` page.
 - **One experiment on several DMDs.** `slm = ["<label>", "<label>"]` in
   `[stimulation]`: the pattern method returns one plane per DMD, each sent
   through its own DMD's affine; `pyclm check`, `pyclm preview` and the

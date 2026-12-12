@@ -1065,6 +1065,8 @@ MODELS = {
     "PyclmConfig": PyclmConfig,
     "SlmConfig": SlmConfig,
     "OutputConfig": OutputConfig,
+    "AcquisitionConfig": AcquisitionConfig,
+    "HooksConfig": HooksConfig,
 }
 
 
