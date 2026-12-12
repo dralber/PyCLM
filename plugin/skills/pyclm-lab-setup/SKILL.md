@@ -73,7 +73,7 @@ name = "<the person's name, as written in lab.toml>"
 (`PYCLM_LAB_CONTEXT` and `PYCLM_PERSON` override it, for example on a
 shared login.) On a microscope PC that several people use, offer the
 launcher instead: a desktop shortcut to the lab context's
-`launcher\Start-PyCLM.bat` gives each person their own Claude sign-in,
+`launcher\Start-PyCLM.bat` (icon `launcher\pyclm.ico`) gives each person their own Claude sign-in,
 session history and plugin install, and sets both variables
 (`templates/lab_context/README.md`, "Several people on one microscope
 PC"). Windows only. Ask how Micro-Manager is started on that PC (anything
