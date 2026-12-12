@@ -80,7 +80,16 @@ def test_run_detached_gui_opens_the_viewer_once(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(
         detach, "launch_viewer", lambda d, extra=(): viewers.append(d) or 99
     )
-    args = ["run", str(tmp_path), "--detached", "--gui", "--dry", "--no-check"]
+    args = [
+        "run",
+        str(tmp_path),
+        "--detached",
+        "--gui",
+        "--dry",
+        "--no-check",
+        "--wait-s",
+        "0",
+    ]
     assert cli.main(args) == 0
     assert len(launched) == 1
     assert len(viewers) == 1
