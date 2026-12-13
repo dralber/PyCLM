@@ -11,31 +11,6 @@ Follow [Setting up a new microscope with PyCLM + Claude](agent_install.md):
 three steps to install, what to have on hand, and what Claude will try to
 get working on the first day.
 
-## A run in six steps
-
-```{figure} imgs/plugin/six_steps.svg
-:alt: The six steps of a run
-
-Describe, position, review, run, follow, export. You answer questions,
-approve fields and the design, and take the data.
-```
-
-[A run, step by step](agent_run.md) walks through each step with a real
-example.
-
-## What stays with you
-
-```{figure} imgs/plugin/page_design.jpg
-:alt: The Design page
-:width: 70%
-
-Light goes on cells only after you approve a design like this one.
-```
-
-Conditions, controls, positions and stopping a run are your decisions.
-[What you approve](agent_approvals.md) lists them, and what Claude does on
-its own.
-
 ## Starting Claude
 
 ### On your own PC
