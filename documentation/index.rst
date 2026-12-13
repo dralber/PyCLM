@@ -7,7 +7,7 @@ be fixed, change over time, follow individual cells, or respond to what the
 cells are doing. Experiments are written as short TOML files, so running a new
 one needs no programming; a new kind of light rule is a small Python class.
 
-.. image:: imgs/pyclm-overview.png
+.. image:: imgs/pyclm-overview-a.png
    :alt: PyCLM overview
 
 .. _start-here:
@@ -15,20 +15,9 @@ one needs no programming; a new kind of light rule is a small Python class.
 Start here
 ----------
 
-PyCLM is meant to be used with Claude Code: the PyCLM plugin sets PyCLM up on
-a microscope and designs, checks, runs, follows and exports experiments with
-you, while the decisions about the science stay with you.
-
-.. code-block:: bash
-
-   claude plugin marketplace add toettchlab/PyCLM
-   claude plugin install pyclm@pyclm-plugins
-
-- **With Claude Code:** :doc:`agent_skills` (install and lab setup), then
-  :doc:`agent_run`. :doc:`agent_approvals` says what stays with you.
-- **See what it can do:** the :doc:`method_zoo` shows every built-in pattern
-  method on a sample image, with a ``[pattern]`` table to copy.
-- **Try it without a microscope:**
+- **With Claude Code** (recommended): install the plugin and set up your
+  lab, :doc:`agent_skills`.
+- **Without a microscope:**
 
   .. code-block:: bash
 
@@ -36,11 +25,14 @@ you, while the decisions about the science stay with you.
      pyclm new demo --demo
      pyclm run demo --dry --gui
 
-- **Reference:** the :doc:`command_line`, :doc:`pyclm_config`,
-  :doc:`experiment_tomls`, :doc:`viewer` and :doc:`data_format`; what Claude
-  works from, and what you need to run PyCLM yourself.
-- **Without the plugin:** :doc:`installation`, :doc:`first_time_setup` and
-  :doc:`usage`.
+Method zoo
+----------
+
+Every built-in pattern method on a sample image; click a card for its
+``[pattern]`` table (:doc:`method_zoo`).
+
+.. include:: _zoo_index.md
+   :parser: myst_parser.sphinx_
 
 .. toctree::
    :maxdepth: 2

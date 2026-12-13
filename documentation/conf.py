@@ -31,7 +31,13 @@ extensions = [
 templates_path = ["_templates"]
 # Exclude the gallery fragment so it is not processed as a standalone page;
 # it is only included by method_zoo.md.
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "_zoo_gallery.md"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "_zoo_gallery.md",
+    "_zoo_index.md",
+]
 
 html_theme = "sphinx_rtd_theme"
 
