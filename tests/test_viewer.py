@@ -413,3 +413,10 @@ def test_viewer_notes_saturation_clock(clipped):
     if out["pixel_um"]:  # the store reports one: layers in µm, bar on
         assert out["scale"][2] == out["pixel_um"]
         assert out["scale_bar"]
+
+
+def test_window_icon_ships_with_the_package():
+    """The viewer's window icon (gui_controller.ICON_PATH) is inside the package."""
+    import pyclm
+
+    assert (Path(pyclm.__file__).parent / "gui" / "pyclm.ico").is_file()

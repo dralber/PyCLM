@@ -1,4 +1,4 @@
-# PyCLM
+# <img src="https://raw.githubusercontent.com/toettchlab/PyCLM/main/documentation/imgs/logo/pyclm_logo_256.png" alt="" width="56" align="absmiddle"> PyCLM
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20385964.svg)](https://doi.org/10.5281/zenodo.20385964)
 [![Documentation](https://readthedocs.org/projects/pyclm/badge/?version=latest)](https://pyclm.readthedocs.io/en/latest/)

@@ -170,3 +170,10 @@
 .rst-content .admonition.chat-claude .admonition-title { color: #26292e; }
 .rst-content .admonition.chat-you .admonition-title::before,
 .rst-content .admonition.chat-claude .admonition-title::before { content: none; }
+
+/* sidebar logo: the RTD theme stretches it to the sidebar width */
+.wy-side-nav-search > a img.logo,
+.wy-side-nav-search .wy-dropdown > a img.logo {
+    width: 88px;
+    max-width: 88px;
+}

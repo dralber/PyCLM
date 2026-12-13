@@ -25,9 +25,10 @@ credentials, raw data or analysis code here.
 ## Several people on one microscope PC
 
 Copy a shortcut to `launcher\Start-PyCLM.bat` onto the microscope PC's
-desktop. It asks who you are, then which project, then whether to start a
-new session, continue the last one or pick an earlier one, and starts the
-Claude Code command line (not the desktop app) for that person:
+desktop (its icon: Properties, Change Icon, `launcher\pyclm.ico`). It asks
+who you are, then which project, then whether to start a new session,
+continue the last one or pick an earlier one, and starts the Claude Code
+command line (not the desktop app) for that person:
 
 - each person gets a profile (`CLAUDE_CONFIG_DIR`): their own Claude
   sign-in, settings, session history, and the PyCLM plugin, installed the
