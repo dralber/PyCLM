@@ -16,10 +16,6 @@ Two changes a user will notice first:
   tested. The checks that refused HDF5 for grids or several DMDs are gone
   with it, and the dry-run tests check zarr stores. h5py stays a dependency for reading.
 
-- **Logo.** The documentation site has a sidebar logo and favicon, the
-  README opens with it, the viewer (`pyclm gui`) shows it as its window icon,
-  and the lab context's launcher folder has `pyclm.ico` for the desktop
-  shortcut (`documentation/imgs/logo/`).
 - **ImageJ stacks are off by default** (`[output] export_imagej = false`).
   When a run is set to write them, it writes them after it has unloaded the
   devices and released the microscope lock, so a chained run (`pyclm watch
@@ -46,6 +42,10 @@ Two changes a user will notice first:
   *Reference* (new pages for every `pyclm_config.toml` key, generated from
   the schema, the live viewer, and troubleshooting), and *Without the
   plugin*. The docs build passes with `-W` again.
+- **Logo.** The documentation site has a sidebar logo and favicon, the
+  README opens with it, the viewer (`pyclm gui`) shows it as its window icon,
+  and the lab context's launcher folder has `pyclm.ico` for the desktop
+  shortcut (`documentation/imgs/logo/`).
 
 ### Scope tools
 

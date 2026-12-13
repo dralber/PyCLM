@@ -15,9 +15,8 @@ one needs no programming; a new kind of light rule is a small Python class.
 Start here
 ----------
 
-- **With Claude Code** (recommended): install the plugin and set up your
-  lab, :doc:`agent_skills`.
-- **Without a microscope:**
+- **With Claude Code** (recommended): :doc:`agent_install`.
+- **Test PyCLM without a microscope:**
 
   .. code-block:: bash
 
@@ -38,6 +37,7 @@ Every built-in pattern method on a sample image; click a card for its
    :maxdepth: 2
    :caption: With Claude Code
 
+   agent_install
    agent_skills
    agent_run
    agent_approvals

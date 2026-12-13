@@ -12,23 +12,14 @@ the cells are doing.
 
 ## Using PyCLM with Claude Code
 
-PyCLM ships a plugin for [Claude Code](https://claude.com/claude-code) that
-sets PyCLM up on a microscope and designs, checks, runs, follows and exports
-experiments with you, using the `pyclm` commands below. On the microscope PC,
-with Claude Code installed:
-
-```bash
-claude plugin marketplace add toettchlab/PyCLM
-claude plugin install pyclm@pyclm-plugins
-claude
-```
+PyCLM ships a plugin for [Claude Code](https://claude.com/claude-code)
+that sets PyCLM up on a microscope and designs, checks, runs, follows and
+exports experiments with you, using the `pyclm` commands below.
+[Setting up a new microscope with PyCLM + Claude](https://pyclm.readthedocs.io/en/latest/agent_install.html)
+takes three steps to install; [A run, step by step](https://pyclm.readthedocs.io/en/latest/agent_run.html)
+follows a run from description to export.
 
 ![](https://raw.githubusercontent.com/toettchlab/PyCLM/main/documentation/imgs/plugin/six_steps.svg "The six steps of a run")
-
-[Using PyCLM with Claude Code](https://pyclm.readthedocs.io/en/latest/agent_skills.html)
-covers setup and launching on a shared microscope PC; [A run, step by
-step](https://pyclm.readthedocs.io/en/latest/agent_run.html) follows a run
-from description to export, with a worked example.
 
 ## How PyCLM works
 
@@ -46,11 +37,11 @@ hyperstacks.
 
 | I want to... | Go to |
 |---|---|
-| Set up and run experiments with Claude Code | **[Using PyCLM with Claude Code](https://pyclm.readthedocs.io/en/latest/agent_skills.html)**, then [A run, step by step](https://pyclm.readthedocs.io/en/latest/agent_run.html) |
+| Set up and run experiments with Claude Code | **[Setting up a new microscope with PyCLM + Claude](https://pyclm.readthedocs.io/en/latest/agent_install.html)**, then [A run, step by step](https://pyclm.readthedocs.io/en/latest/agent_run.html) |
 | Know what Claude asks me to approve | [What you approve](https://pyclm.readthedocs.io/en/latest/agent_approvals.html) |
 | See what light patterns PyCLM can make | **[Method zoo](https://pyclm.readthedocs.io/en/latest/method_zoo.html)**: every built-in pattern method on a sample image, with a `[pattern]` table to copy |
 | Try it without a microscope | The demo below |
-| Set PyCLM up on my microscope | [With Claude](https://pyclm.readthedocs.io/en/latest/agent_skills.html), or [by hand](https://pyclm.readthedocs.io/en/latest/first_time_setup.html) |
+| Set PyCLM up on my microscope | [With Claude](https://pyclm.readthedocs.io/en/latest/agent_install.html), or [by hand](https://pyclm.readthedocs.io/en/latest/first_time_setup.html) |
 | Look up a command or setting | [The `pyclm` command](https://pyclm.readthedocs.io/en/latest/command_line.html), [`pyclm_config.toml`](https://pyclm.readthedocs.io/en/latest/pyclm_config.html), [Experiment TOMLs](https://pyclm.readthedocs.io/en/latest/experiment_tomls.html) |
 | Write my own light rule | [Custom pattern methods](https://pyclm.readthedocs.io/en/latest/custom_pattern_methods.html) |
 | Open the data from a run | [Data format and export](https://pyclm.readthedocs.io/en/latest/data_format.html) |
