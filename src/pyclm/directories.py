@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 # directory can be labeled by what it was run with; exactly one of each.
 SCHEDULE_PATTERN = re.compile(r"^schedule(\..+)?\.toml$", re.IGNORECASE)
 CONFIG_PATTERN = re.compile(r"^pyclm_config(\..+)?\.toml$", re.IGNORECASE)
+# files the live viewer reads (gui/plate_map.py), written beside the experiments
+VIEWER_NAMES = frozenset({"viewer.toml"})
 
 
 class AmbiguousFileError(ValueError):
@@ -53,8 +55,12 @@ def find_config_in(directory) -> Path | None:
 
 
 def is_reserved_toml(name: str) -> bool:
-    """Whether a TOML file name is the schedule or the configuration, not an experiment."""
-    return bool(SCHEDULE_PATTERN.match(name) or CONFIG_PATTERN.match(name))
+    """Whether a TOML file name is the schedule, the configuration or the viewer's, not an experiment."""
+    return bool(
+        SCHEDULE_PATTERN.match(name)
+        or CONFIG_PATTERN.match(name)
+        or name.lower() in VIEWER_NAMES
+    )
 
 
 # the ImageJ export writes <label>_<cadence group>.tif next to the stores

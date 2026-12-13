@@ -129,6 +129,17 @@ Two changes a user will notice first:
   through its own DMD's affine; `pyclm check`, `pyclm preview` and the
   OME-Zarr store handle the planes.
 
+### Fixes from the release candidate
+
+- **Fixed: `viewer.toml` was read as an experiment.** `pyclm check` and
+  `pyclm run` refused a run folder holding the viewer's `viewer.toml`
+  (missing `stimulation` and `pattern`, unknown keys). It is now skipped like
+  `schedule.toml` and `pyclm_config.toml`, so no experiment can be named
+  `viewer`.
+- **Fixed: `pyclm --version` in a pulled clone.** An editable install
+  reported the version it was installed with; a source checkout now reports
+  the version in its `pyproject.toml`.
+
 ### Fixes and changes from the first setup outside the Toettcher lab
 
 Hughes lab, 2026-12-04.

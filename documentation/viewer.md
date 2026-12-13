@@ -59,7 +59,8 @@ in the status bar and skipped; the viewer keeps running.
 
  Position labels are
 often numbers. A `viewer.toml` in the experiment directory names them and
-draws the wells on the minimap:
+draws the wells on the minimap. `pyclm check` and `pyclm run` skip it, so
+it is never read as an experiment.
 
 ```toml
 [positions]            # position label = name
