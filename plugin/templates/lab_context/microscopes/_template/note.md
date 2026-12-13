@@ -35,7 +35,7 @@ is in focus now, or open Micro-Manager for a person to focus.
 - Typical z and lock offset per vessel: <for example "96-well glass
   bottom: z 4640-4750, PFS offset ~10000">. (<date>)
 - Who focuses: <for example "the agent, from the plate map's z and the
-  PFS offset; Sam prefers to focus by hand for new samples">. (<date>)
+  PFS offset; Matteo prefers to focus by hand for new samples">. (<date>)
 - Plate maps: `plates/` in this folder, one file per vessel format; see
   `plates/example-96well.toml`. (<date>)
 - Starting Micro-Manager: `launcher\Start-MicroManager.bat` (its steps
