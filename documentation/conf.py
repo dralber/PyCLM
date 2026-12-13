@@ -19,6 +19,8 @@ except Exception:  # not installed: building from a bare checkout
     release = "unknown"
 version = ".".join(release.split(".")[:2])
 
+myst_enable_extensions = ["tasklist"]
+
 extensions = [
     "myst_parser",
     "sphinx.ext.autodoc",

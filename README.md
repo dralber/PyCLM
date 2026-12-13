@@ -50,7 +50,7 @@ hyperstacks.
 | Know what Claude asks me to approve | [What you approve](https://pyclm.readthedocs.io/en/latest/agent_approvals.html) |
 | See what light patterns PyCLM can make | **[Method zoo](https://pyclm.readthedocs.io/en/latest/method_zoo.html)**: every built-in pattern method on a sample image, with a `[pattern]` table to copy |
 | Try it without a microscope | The demo below |
-| Set PyCLM up on my microscope | [With Claude](https://pyclm.readthedocs.io/en/latest/agent_microscope_setup.html), or [by hand](https://pyclm.readthedocs.io/en/latest/first_time_setup.html) |
+| Set PyCLM up on my microscope | [With Claude](https://pyclm.readthedocs.io/en/latest/agent_skills.html), or [by hand](https://pyclm.readthedocs.io/en/latest/first_time_setup.html) |
 | Look up a command or setting | [The `pyclm` command](https://pyclm.readthedocs.io/en/latest/command_line.html), [`pyclm_config.toml`](https://pyclm.readthedocs.io/en/latest/pyclm_config.html), [Experiment TOMLs](https://pyclm.readthedocs.io/en/latest/experiment_tomls.html) |
 | Write my own light rule | [Custom pattern methods](https://pyclm.readthedocs.io/en/latest/custom_pattern_methods.html) |
 | Open the data from a run | [Data format and export](https://pyclm.readthedocs.io/en/latest/data_format.html) |

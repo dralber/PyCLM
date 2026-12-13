@@ -41,7 +41,6 @@ Every built-in pattern method on a sample image; click a card for its
    agent_skills
    agent_run
    agent_approvals
-   agent_microscope_setup
    agent_remote
 
 .. toctree::

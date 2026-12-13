@@ -1,7 +1,7 @@
 # `pyclm_config.toml`
 
 *With the plugin, Claude writes and checks this file during microscope setup
-([Setting up a new microscope with Claude](agent_microscope_setup.md)); this
+({ref}`The first day <first-day>`); this
 page is the reference it works from.*
 
 One file per microscope: the Micro-Manager configuration, the DMD

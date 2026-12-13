@@ -37,8 +37,8 @@ Two changes a user will notice first:
   1.2; it offers `pyclm pulse` before a session's first run only when the
   microscope note records light-delivery problems.
 - **Documentation reorganized around Claude Code.** Three parts: *With
-  Claude Code* (setup, a run step by step, what you approve, setting up a
-  microscope, following a run from elsewhere),
+  Claude Code* (getting started and the first day, a run step by step, what you
+  approve, following a run from elsewhere),
   *Reference* (new pages for every `pyclm_config.toml` key, generated from
   the schema, the live viewer, and troubleshooting), and *Without the
   plugin*. The docs build passes with `-W` again.
