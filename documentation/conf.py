@@ -19,6 +19,8 @@ except Exception:  # not installed: building from a bare checkout
     release = "unknown"
 version = ".".join(release.split(".")[:2])
 
+myst_enable_extensions = ["tasklist"]
+
 extensions = [
     "myst_parser",
     "sphinx.ext.autodoc",
@@ -31,7 +33,13 @@ extensions = [
 templates_path = ["_templates"]
 # Exclude the gallery fragment so it is not processed as a standalone page;
 # it is only included by method_zoo.md.
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "_zoo_gallery.md"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "_zoo_gallery.md",
+    "_zoo_index.md",
+]
 
 html_theme = "sphinx_rtd_theme"
 
@@ -45,5 +53,5 @@ html_static_path = ["_static"]
 html_css_files = ["pyclm.css"]
 # Logo: simplified mark in the sidebar, .ico (16 px glyph, simplified from 24 px)
 # as the favicon. Sources and the detailed version: documentation/imgs/logo/.
-html_logo = "_static/pyclm_logo.svg"
-html_favicon = "_static/pyclm.ico"
+html_logo = "imgs/logo/pyclm_logo.svg"
+html_favicon = "imgs/logo/pyclm.ico"

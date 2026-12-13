@@ -27,6 +27,13 @@ cd PyCLM
 uv sync                      # add --extra cellpose for CellposeSAM
 ```
 
+**Micro-Manager.** Running on a microscope needs
+[Micro-Manager](https://micro-manager.org) with device adapters for your
+camera, stage and DMD, and a `.cfg` that loads them. Installing it is
+outside the scope of this documentation, but Claude Code can likely help:
+on one of our microscopes it installed Micro-Manager and wrote its
+configuration, which saved a great deal of time.
+
 **Device interface.** pymmcore must speak the same Micro-Manager device
 interface as your installed device adapters; `pyclm check` prints both. A
 pip install gets the newest pymmcore. If your adapters are older (the

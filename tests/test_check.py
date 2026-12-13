@@ -483,3 +483,19 @@ def test_stage_affines_of_different_form_are_flagged(good_dir, tmp_path):
     assert mm.affine_form("px10") == "x -> +x, y -> -y"
     report = check_directory(good_dir, mm_config=mm_path)
     assert any("map the camera axes differently" in str(w) for w in report.warnings)
+
+
+def test_viewer_toml_is_not_an_experiment(good_dir):
+    """viewer.toml beside the experiments is the live viewer's file, not an experiment."""
+    from pyclm.directories import experiment_tomls, schedule_from_directory
+
+    (good_dir / "viewer.toml").write_text(
+        '[view]\nflip_x = true\n\n[positions]\nbar10 = "B7 left"\n\n'
+        '[[wells]]\nname = "B7"\nx_um = 0\ny_um = 0\ndiameter_um = 6400\n\n'
+        '[[notes]]\ntext = "focus checked"\nt = 3\n'
+    )
+    assert sorted(experiment_tomls(good_dir)) == ["bar025", "bar10"]
+    report = check_directory(good_dir)
+    assert report.ok, report.text()
+    assert "viewer.toml" not in report.text()
+    schedule_from_directory(good_dir)

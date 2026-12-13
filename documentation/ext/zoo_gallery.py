@@ -59,6 +59,10 @@ _ALPHA = 0.5
 # ---------------------------------------------------------------------------
 
 
+# the cards alone, included by index.rst
+INDEX_FRAGMENT = "_zoo_index.md"
+
+
 def setup(app: Sphinx) -> dict:
     app.add_config_value("zoo_sources_dir", None, "env")
     app.add_config_value("zoo_output_dir", None, "env")
@@ -86,10 +90,11 @@ def _on_builder_inited(app: Sphinx) -> None:
         logger.warning(
             "zoo_gallery: skipping zoo build - %s: %s", type(exc).__name__, exc
         )
-        fragment.write_text(
-            "<!-- Zoo gallery could not be built (missing sources or dependencies). -->\n",
-            encoding="utf-8",
-        )
+        for name in (fragment.name, INDEX_FRAGMENT):
+            (docs_dir / name).write_text(
+                "<!-- Zoo gallery could not be built (missing sources or dependencies). -->\n",
+                encoding="utf-8",
+            )
         return
     logger.info(
         "zoo_gallery: wrote %d gallery entries to %s.", len(entries), output_dir
@@ -589,11 +594,19 @@ def _write_fragment(
     ]
     # one grid, in family order, each card labeled with its family;
     # _static/zoo.js adds filter buttons from the cards' data attributes
-    lines.append('<div class="zoo-grid">')
+    grid = ['<div class="zoo-grid">']
     for g, title, _blurb, members in groups:
         for e in members:
-            lines.append(_card_html(e, g, title, static_prefix))
-    lines += ["</div>", ""]
+            grid.append(_card_html(e, g, title, static_prefix))
+    grid += ["</div>", ""]
+    lines += grid
+    # the same grid for the start page, each card linking into the zoo page
+    index_grid = [
+        line.replace('href="#zoo-', 'href="method_zoo.html#zoo-') for line in grid
+    ]
+    (fragment.parent / INDEX_FRAGMENT).write_text(
+        "\n".join([lines[0], "", *index_grid]), encoding="utf-8"
+    )
 
     lines += [
         "## Methods",

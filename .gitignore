@@ -24,4 +24,5 @@ documentation/_static/*
 !documentation/_static/zoo.js
 documentation/_generated/
 documentation/_zoo_gallery.md
+documentation/_zoo_index.md
 
